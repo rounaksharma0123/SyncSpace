@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "sessions": {
+      "$sessionId": {
+        ".read": true,
+        ".write": "auth != null"
+      }
+    },
+    "codes": {
+      "$code": {
+        ".read": true,
+        ".write": "auth != null"
+      }
+    },
+    "participants": {
+      "$sessionId": {
+        ".read": true,
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+    "queue": {
+      "$sessionId": {
+        ".read": true,
+        ".write": "auth != null"
+      }
+    },
+    "sessionQueue": {
+      "$sessionId": {
+        ".read": true,
+        ".write": "auth != null"
+      }
+    },
+    "playback": {
+      "$sessionId": {
+        ".read": true,
+        ".write": "auth != null"
+      }
+    }
+  }
+}
